@@ -75,7 +75,7 @@ export const CandidateProfileModal: React.FC<Props> = ({ isOpen, onClose }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
-                Catholic Sponsor:
+                Catholic Sponsor / Mentor:
               </label>
               <input
                 type="text"
