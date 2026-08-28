@@ -9,4 +9,4 @@
 // addressed to Father John, then paste the endpoint URL here, e.g.
 //   https://formspree.io/f/xxxxxxx
 // Leave empty to disable the notification entirely (the app still works).
-export const NOTIFY_URL = '';
+export const NOTIFY_URL = 'https://formspree.io/f/xvkoozdo';
