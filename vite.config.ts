@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Catholic-faith.-/',
+    base: '/Coming-Into-Full-Communion/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
