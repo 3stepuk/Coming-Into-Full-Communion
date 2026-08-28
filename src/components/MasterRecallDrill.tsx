@@ -85,48 +85,48 @@ export const MasterRecallDrill: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-stone-900 to-stone-800 text-white rounded-2xl p-6 md:p-8 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="bg-[#161616] text-slate-200 rounded-3xl p-6 md:p-8 border border-white/5 shadow-2xl relative overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center space-x-2 text-amber-400 text-xs font-semibold tracking-wider uppercase">
+            <div className="flex items-center space-x-2 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
               <BrainCircuit className="w-4 h-4" />
               <span>Appendix D: Active Doctrinal Recall</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-100">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-white">
               24 Things to Know Clearly
             </h2>
-            <p className="text-stone-300 text-sm leading-relaxed">
+            <p className="text-slate-400 text-sm leading-relaxed font-serif">
               "You do not need a theological examination. You should, however, be able to explain these truths honestly in ordinary words."
             </p>
           </div>
 
-          <div className="bg-stone-800/80 border border-stone-700 p-4 rounded-xl flex-shrink-0 flex items-center space-x-4">
+          <div className="bg-[#121212] border border-white/10 p-4 rounded-2xl flex-shrink-0 flex items-center space-x-4">
             <div className="text-center">
-              <div className="text-2xl font-bold text-amber-400">{totalMastered} / 24</div>
-              <div className="text-xs text-stone-400">Mastered</div>
+              <div className="text-2xl font-bold text-emerald-400">{totalMastered} / 24</div>
+              <div className="text-xs text-slate-500">Mastered</div>
             </div>
-            <div className="w-px h-10 bg-stone-700" />
+            <div className="w-px h-10 bg-white/10" />
             <div className="text-center">
-              <div className="text-2xl font-bold text-stone-100">{masteryPercentage}%</div>
-              <div className="text-xs text-stone-400">Readiness</div>
+              <div className="text-2xl font-bold text-white">{masteryPercentage}%</div>
+              <div className="text-xs text-slate-500">Readiness</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Mode Switches */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3">
-        <div className="flex flex-wrap items-center gap-1.5 bg-stone-100 p-1 rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#121212] border border-white/5 p-1 rounded-2xl">
           <button
             type="button"
             onClick={() => setActiveMode('gap')}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-2 ${
               activeMode === 'gap'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-emerald-500 text-black font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Memory Gap Challenge</span>
           </button>
           <button
@@ -135,13 +135,13 @@ export const MasterRecallDrill: React.FC = () => {
               setActiveMode('flashcards');
               setIsFlipped(false);
             }}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-2 ${
               activeMode === 'flashcards'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-emerald-500 text-black font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-amber-600" />
+            <Layers className="w-3.5 h-3.5" />
             <span>Flashcard Mastery</span>
           </button>
           <button
@@ -153,25 +153,25 @@ export const MasterRecallDrill: React.FC = () => {
               setQuizCurrentIndex(0);
               setQuizScore(0);
             }}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-2 ${
               activeMode === 'quiz'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-emerald-500 text-black font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
             }`}
           >
-            <Award className="w-3.5 h-3.5 text-amber-600" />
+            <Award className="w-3.5 h-3.5" />
             <span>Readiness Mock Oral</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveMode('browse')}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center space-x-2 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-2 ${
               activeMode === 'browse'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-emerald-500 text-black font-bold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
             }`}
           >
-            <Search className="w-3.5 h-3.5 text-amber-600" />
+            <Search className="w-3.5 h-3.5" />
             <span>Complete 24 Reference</span>
           </button>
         </div>
@@ -180,22 +180,22 @@ export const MasterRecallDrill: React.FC = () => {
         {activeMode === 'browse' && (
           <div className="flex items-center space-x-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search doctrines..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs bg-white border border-stone-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 w-44"
+                className="pl-8 pr-3 py-1.5 text-xs bg-[#181818] border border-white/10 text-slate-200 placeholder-slate-500 rounded-xl focus:outline-none focus:ring-1 focus:ring-emerald-500 w-44"
               />
             </div>
             <button
               type="button"
               onClick={() => setOnlyUnmastered(!onlyUnmastered)}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border flex items-center space-x-1 ${
+              className={`px-2.5 py-1.5 text-xs font-medium rounded-xl border flex items-center space-x-1 transition-colors ${
                 onlyUnmastered
-                  ? 'bg-amber-50 border-amber-300 text-amber-900'
-                  : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'
+                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                  : 'bg-[#181818] border-white/10 text-slate-400 hover:text-slate-200'
               }`}
             >
               <Filter className="w-3 h-3" />
@@ -210,7 +210,7 @@ export const MasterRecallDrill: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Quick picker */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-stone-500 px-1">
+            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-1">
               Select Question (1-24)
             </div>
             <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 gap-2">
@@ -227,15 +227,15 @@ export const MasterRecallDrill: React.FC = () => {
                     }}
                     className={`h-11 rounded-xl text-xs font-bold transition-all relative flex items-center justify-center border ${
                       isSelected
-                        ? 'bg-stone-900 text-white border-stone-900 shadow-xs ring-2 ring-stone-900/20'
+                        ? 'bg-emerald-500 text-black border-emerald-400 shadow-md ring-2 ring-emerald-500/30'
                         : isMastered
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                        : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'
+                        ? 'bg-emerald-950/20 text-emerald-300 border-emerald-500/30 hover:border-emerald-500/50'
+                        : 'bg-[#141414] text-slate-300 border-white/5 hover:border-white/20 hover:bg-[#181818]'
                     }`}
                   >
                     <span>#{item.id}</span>
                     {isMastered && (
-                      <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     )}
                   </button>
                 );
@@ -245,13 +245,13 @@ export const MasterRecallDrill: React.FC = () => {
 
           {/* Right: Active Memory Gap Arena */}
           <div className="lg:col-span-8 space-y-4">
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 md:p-7 space-y-5 shadow-xs">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                <span className="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md">
+            <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 md:p-7 space-y-5 shadow-xs">
+              <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
                   Truth #{currentGapItem.id} of 24
                 </span>
                 {state.thingsToKnowMastery[currentGapItem.id]?.mastered && (
-                  <span className="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full flex items-center space-x-1">
+                  <span className="text-xs font-semibold text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 rounded-full flex items-center space-x-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Mastered</span>
                   </span>
@@ -259,13 +259,13 @@ export const MasterRecallDrill: React.FC = () => {
               </div>
 
               <div>
-                <h3 className="text-xl font-medium text-stone-900 font-serif">
+                <h3 className="text-xl font-medium text-white font-serif">
                   {currentGapItem.question}
                 </h3>
               </div>
 
               {/* Cloze Box */}
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 font-serif text-lg leading-relaxed text-stone-800">
+              <div className="bg-[#181818] border border-white/5 rounded-xl p-5 font-serif text-lg leading-relaxed text-slate-200">
                 {currentGapItem.gapPrompt.clozeText
                   .split(/(\[[^\]]+\])/g)
                   .map((part, pIdx) => {
@@ -282,11 +282,11 @@ export const MasterRecallDrill: React.FC = () => {
                           className={`inline-block mx-1.5 px-3 py-1 rounded-lg font-sans text-base font-medium border transition-all ${
                             checked
                               ? chosen
-                                ? 'bg-emerald-100 border-emerald-400 text-emerald-900 ring-2 ring-emerald-200'
-                                : 'bg-rose-100 border-rose-400 text-rose-900 ring-2 ring-rose-200'
+                                ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 ring-2 ring-emerald-500/30'
+                                : 'bg-rose-500/20 border-rose-500 text-rose-300 ring-2 ring-rose-500/30'
                               : chosen
-                              ? 'bg-amber-100 border-amber-400 text-amber-900'
-                              : 'bg-white border-dashed border-stone-300 text-stone-400'
+                              ? 'bg-white/10 border-white/20 text-white'
+                              : 'bg-white/5 border-dashed border-white/20 text-slate-500'
                           }`}
                         >
                           {chosen ? expectedWord : '[ Missing Key Doctrine ]'}
@@ -299,7 +299,7 @@ export const MasterRecallDrill: React.FC = () => {
 
               {/* Word Bank */}
               <div className="space-y-2 pt-2">
-                <div className="text-xs font-semibold text-stone-600 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                   Select the theological words that fill the blanks:
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -312,10 +312,10 @@ export const MasterRecallDrill: React.FC = () => {
                         key={opt}
                         type="button"
                         onClick={() => handleToggleWord(currentGapItem.id, opt)}
-                        className={`px-3.5 py-2 rounded-lg text-sm font-medium border transition-all ${
+                        className={`px-3.5 py-2 rounded-xl text-sm font-medium border transition-all ${
                           isSelected
-                            ? 'bg-stone-900 border-stone-900 text-white shadow-xs'
-                            : 'bg-white hover:bg-stone-50 border-stone-200 text-stone-800'
+                            ? 'bg-emerald-500 border-emerald-400 text-black font-bold shadow-xs'
+                            : 'bg-[#181818] hover:bg-white/10 border-white/10 text-slate-300'
                         }`}
                       >
                         {opt}
@@ -326,12 +326,12 @@ export const MasterRecallDrill: React.FC = () => {
               </div>
 
               {/* Bottom Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/5">
                 <div className="flex items-center space-x-2">
                   <button
                     type="button"
                     onClick={() => handleVerifyGap(currentGapItem)}
-                    className="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium rounded-lg shadow-xs flex items-center space-x-1.5"
+                    className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-bold rounded-xl shadow-xs flex items-center space-x-1.5 transition-colors"
                   >
                     <Check className="w-4 h-4" />
                     <span>Check Truth</span>
@@ -342,7 +342,7 @@ export const MasterRecallDrill: React.FC = () => {
                       setSelectedWords((prev) => ({ ...prev, [currentGapItem.id]: [] }));
                       setGapChecked((prev) => ({ ...prev, [currentGapItem.id]: false }));
                     }}
-                    className="px-3 py-2 text-stone-600 hover:bg-stone-100 text-sm font-medium rounded-lg flex items-center space-x-1"
+                    className="px-3 py-2 text-slate-400 hover:text-white hover:bg-white/5 text-sm font-medium rounded-xl flex items-center space-x-1 transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Clear</span>
@@ -354,7 +354,7 @@ export const MasterRecallDrill: React.FC = () => {
                     type="button"
                     disabled={currentGapItem.id <= 1}
                     onClick={() => setActiveGapId((prev) => Math.max(1, prev - 1))}
-                    className="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100 disabled:opacity-40"
+                    className="p-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 disabled:opacity-30 transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -362,7 +362,7 @@ export const MasterRecallDrill: React.FC = () => {
                     type="button"
                     disabled={currentGapItem.id >= 24}
                     onClick={() => setActiveGapId((prev) => Math.min(24, prev + 1))}
-                    className="p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100 disabled:opacity-40"
+                    className="p-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 disabled:opacity-30 transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -376,7 +376,7 @@ export const MasterRecallDrill: React.FC = () => {
       {/* MODE 2: FLASHCARD DRILL */}
       {activeMode === 'flashcards' && (
         <div className="max-w-2xl mx-auto space-y-4">
-          <div className="flex items-center justify-between text-xs text-stone-500">
+          <div className="flex items-center justify-between text-xs text-slate-400">
             <span>
               Card {cardIndex + 1} of {filteredItems.length}
             </span>
@@ -385,14 +385,14 @@ export const MasterRecallDrill: React.FC = () => {
 
           <div
             onClick={() => setIsFlipped(!isFlipped)}
-            className="min-h-[260px] cursor-pointer bg-white border border-stone-300 hover:border-amber-400 rounded-2xl p-7 md:p-9 shadow-sm flex flex-col justify-between transition-all"
+            className="min-h-[260px] cursor-pointer bg-[#141414] border border-white/5 hover:border-emerald-500/40 rounded-2xl p-7 md:p-9 shadow-xl flex flex-col justify-between transition-all"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-wider uppercase text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md">
+                <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
                   {isFlipped ? 'Catholic Explanation' : `Truth #${currentCard.id}`}
                 </span>
-                <span className="text-xs text-stone-400 flex items-center space-x-1">
+                <span className="text-xs text-slate-400 flex items-center space-x-1">
                   <RotateCw className="w-3.5 h-3.5" />
                   <span>{isFlipped ? 'Show Question' : 'Flip to Reveal'}</span>
                 </span>
@@ -400,27 +400,27 @@ export const MasterRecallDrill: React.FC = () => {
 
               {!isFlipped ? (
                 <div className="py-6">
-                  <h3 className="text-2xl font-serif font-medium text-stone-900 leading-snug">
+                  <h3 className="text-2xl font-serif font-medium text-white leading-snug">
                     {currentCard.question}
                   </h3>
-                  <p className="text-xs text-stone-400 mt-4 italic">
+                  <p className="text-xs text-slate-500 mt-4 italic">
                     Formulate your answer in ordinary words before checking...
                   </p>
                 </div>
               ) : (
                 <div className="py-4 space-y-3">
-                  <h4 className="text-sm text-stone-500 font-medium">{currentCard.question}</h4>
-                  <p className="text-xl font-serif text-stone-900 leading-relaxed pl-3 border-l-4 border-amber-500">
+                  <h4 className="text-sm text-slate-400 font-medium">{currentCard.question}</h4>
+                  <p className="text-xl font-serif text-slate-100 leading-relaxed pl-3 border-l-2 border-emerald-500">
                     {currentCard.answer}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+            <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-500">
               <span>{isFlipped ? 'Evaluate your recall' : 'Active recall practice'}</span>
               {state.thingsToKnowMastery[currentCard.id]?.mastered && (
-                <span className="text-emerald-700 font-medium flex items-center space-x-1">
+                <span className="text-emerald-400 font-medium flex items-center space-x-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Mastered</span>
                 </span>
@@ -436,7 +436,7 @@ export const MasterRecallDrill: React.FC = () => {
                 setCardIndex((prev) => Math.max(0, prev - 1));
                 setIsFlipped(false);
               }}
-              className="px-4 py-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100 disabled:opacity-40 text-sm font-medium flex items-center space-x-1"
+              className="px-4 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 disabled:opacity-30 text-sm font-medium flex items-center space-x-1 transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>
@@ -445,10 +445,10 @@ export const MasterRecallDrill: React.FC = () => {
             <button
               type="button"
               onClick={() => recordThingToKnowResult(currentCard.id, !state.thingsToKnowMastery[currentCard.id]?.mastered)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium border flex items-center space-x-1.5 transition-colors ${
+              className={`px-4 py-2 rounded-xl text-sm font-bold border flex items-center space-x-1.5 transition-colors ${
                 state.thingsToKnowMastery[currentCard.id]?.mastered
-                  ? 'bg-emerald-600 border-emerald-700 text-white'
-                  : 'bg-stone-900 hover:bg-stone-800 text-white'
+                  ? 'bg-emerald-500 border-emerald-400 text-black'
+                  : 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
               }`}
             >
               <Check className="w-4 h-4" />
@@ -464,7 +464,7 @@ export const MasterRecallDrill: React.FC = () => {
                 setCardIndex((prev) => Math.min(filteredItems.length - 1, prev + 1));
                 setIsFlipped(false);
               }}
-              className="px-4 py-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100 disabled:opacity-40 text-sm font-medium flex items-center space-x-1"
+              className="px-4 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 disabled:opacity-30 text-sm font-medium flex items-center space-x-1 transition-colors"
             >
               <span>Next</span>
               <ChevronRight className="w-4 h-4" />
@@ -477,15 +477,15 @@ export const MasterRecallDrill: React.FC = () => {
       {activeMode === 'quiz' && (
         <div className="max-w-2xl mx-auto">
           {!quizStarted && !quizFinished && (
-            <div className="bg-white border border-stone-200 rounded-2xl p-7 text-center space-y-5 shadow-xs">
-              <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto">
+            <div className="bg-[#141414] border border-white/5 rounded-2xl p-7 text-center space-y-5 shadow-xs">
+              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                 <Award className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-serif font-bold text-stone-900">
+                <h3 className="text-xl font-serif font-bold text-white">
                   Readiness Self-Assessment
                 </h3>
-                <p className="text-sm text-stone-600 max-w-md mx-auto">
+                <p className="text-sm text-slate-400 max-w-md mx-auto">
                   Take a guided walk through 10 randomly selected core truths from Appendix D to test your confidence for the pastoral readiness conversation.
                 </p>
               </div>
@@ -496,7 +496,7 @@ export const MasterRecallDrill: React.FC = () => {
                   setQuizCurrentIndex(0);
                   setQuizScore(0);
                 }}
-                className="px-6 py-3 bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold rounded-xl transition-colors shadow-xs"
+                className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-bold rounded-xl transition-colors shadow-xs"
               >
                 Begin 10-Question Drill
               </button>
@@ -504,23 +504,23 @@ export const MasterRecallDrill: React.FC = () => {
           )}
 
           {quizStarted && !quizFinished && (
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 md:p-7 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between text-xs text-stone-500 border-b border-stone-100 pb-3">
+            <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 md:p-7 space-y-6 shadow-xs">
+              <div className="flex items-center justify-between text-xs text-slate-500 border-b border-white/5 pb-3">
                 <span>Question {quizCurrentIndex + 1} of 10</span>
                 <span>Self-Assessment</span>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-xl font-serif font-medium text-stone-900">
+                <h3 className="text-xl font-serif font-medium text-white">
                   {APPENDIX_D_THINGS_TO_KNOW[quizCurrentIndex % APPENDIX_D_THINGS_TO_KNOW.length].question}
                 </h3>
-                <div className="p-4 bg-stone-50 border border-stone-200 rounded-xl text-stone-800 font-serif text-base leading-relaxed">
+                <div className="p-4 bg-[#181818] border border-white/5 rounded-xl text-slate-200 font-serif text-base leading-relaxed">
                   {APPENDIX_D_THINGS_TO_KNOW[quizCurrentIndex % APPENDIX_D_THINGS_TO_KNOW.length].answer}
                 </div>
               </div>
 
               <div className="space-y-3 pt-2">
-                <div className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                   How confident are you explaining this truth in your own words?
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -535,7 +535,7 @@ export const MasterRecallDrill: React.FC = () => {
                         setQuizCurrentIndex((prev) => prev + 1);
                       }
                     }}
-                    className="p-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-xl text-sm font-medium transition-colors text-center"
+                    className="p-3 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 rounded-xl text-sm font-semibold transition-colors text-center"
                   >
                     ✓ Confident & Ready
                   </button>
@@ -549,7 +549,7 @@ export const MasterRecallDrill: React.FC = () => {
                         setQuizCurrentIndex((prev) => prev + 1);
                       }
                     }}
-                    className="p-3 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 rounded-xl text-sm font-medium transition-colors text-center"
+                    className="p-3 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 rounded-xl text-sm font-semibold transition-colors text-center"
                   >
                     Need Review / Questions
                   </button>
@@ -559,20 +559,20 @@ export const MasterRecallDrill: React.FC = () => {
           )}
 
           {quizFinished && (
-            <div className="bg-white border border-stone-200 rounded-2xl p-7 text-center space-y-5 shadow-xs">
-              <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+            <div className="bg-[#141414] border border-white/5 rounded-2xl p-7 text-center space-y-5 shadow-xs">
+              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-2xl font-serif font-bold text-stone-900">
+                <h3 className="text-2xl font-serif font-bold text-white">
                   Assessment Complete
                 </h3>
-                <p className="text-stone-600 text-sm">
-                  You felt confident on <strong className="text-stone-900 font-bold">{quizScore}</strong> out of 10 key truths.
+                <p className="text-slate-300 text-sm">
+                  You felt confident on <strong className="text-emerald-400 font-bold">{quizScore}</strong> out of 10 key truths.
                 </p>
               </div>
-              <div className="p-4 bg-stone-50 border border-stone-200 rounded-xl text-xs text-stone-600 text-left">
-                <strong>Remember the Pastoral Standard:</strong> Readiness is not an academic exam or perfect memorization; it is the sincere desire to profess the Catholic faith with honest conviction.
+              <div className="p-4 bg-[#181818] border border-white/5 rounded-xl text-xs text-slate-400 text-left">
+                <strong className="text-slate-200">Remember the Pastoral Standard:</strong> Readiness is not an academic exam or perfect memorization; it is the sincere desire to profess the Catholic faith with honest conviction.
               </div>
               <button
                 type="button"
@@ -580,7 +580,7 @@ export const MasterRecallDrill: React.FC = () => {
                   setQuizFinished(false);
                   setQuizStarted(false);
                 }}
-                className="px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-xl transition-colors"
+                className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold rounded-xl transition-colors"
               >
                 Restart Drill
               </button>
@@ -598,18 +598,18 @@ export const MasterRecallDrill: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className={`bg-white border rounded-xl p-4 md:p-5 transition-all shadow-xs ${
-                  isMastered ? 'border-emerald-200 bg-emerald-50/15' : 'border-stone-200'
+                className={`bg-[#141414] border rounded-2xl p-4 md:p-5 transition-all shadow-xs ${
+                  isMastered ? 'border-emerald-500/30 bg-emerald-950/10' : 'border-white/5'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start space-x-3">
-                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-stone-100 text-stone-700 text-xs font-bold flex items-center justify-center mt-0.5">
+                    <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-white/5 text-slate-300 text-xs font-bold flex items-center justify-center mt-0.5">
                       #{item.id}
                     </span>
                     <div className="space-y-1.5">
-                      <h4 className="font-medium text-stone-900 text-base">{item.question}</h4>
-                      <p className="font-serif text-stone-800 text-base leading-relaxed pl-2 border-l-2 border-amber-400">
+                      <h4 className="font-medium text-white text-base">{item.question}</h4>
+                      <p className="font-serif text-slate-300 text-base leading-relaxed pl-2 border-l-2 border-emerald-500">
                         {item.answer}
                       </p>
                     </div>
@@ -618,10 +618,10 @@ export const MasterRecallDrill: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => recordThingToKnowResult(item.id, !isMastered)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border flex items-center space-x-1.5 transition-colors flex-shrink-0 ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center space-x-1.5 transition-colors flex-shrink-0 ${
                       isMastered
-                        ? 'bg-emerald-600 border-emerald-700 text-white'
-                        : 'bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-700'
+                        ? 'bg-emerald-500 border-emerald-400 text-black font-bold'
+                        : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
                     }`}
                   >
                     <Check className="w-3.5 h-3.5" />
