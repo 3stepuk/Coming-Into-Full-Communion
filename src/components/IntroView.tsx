@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   BookOpen,
   User,
@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { CONVERSATIONS_DATA } from '../data/conversations';
 import { useProgress } from '../context/ProgressContext';
-import { NOTIFY_URL } from '../config';
 
 interface Props {
   onStartConversation: (convNum: number) => void;
@@ -26,29 +25,6 @@ export const IntroView: React.FC<Props> = ({
   onOpenDrill,
 }) => {
   const { state } = useProgress();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const handleBegin = () => {
-    if (NOTIFY_URL && (name.trim() || email.trim())) {
-      // Optional opt-in notification — only fires if they entered details.
-      fetch(NOTIFY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: 'Started the Coming Into Full Communion course',
-          startedAt: new Date().toISOString(),
-        }),
-      }).catch(() => {
-        /* notification is best-effort — never blocks starting */
-      });
-      setNotice('Thank you — Father John will be notified.');
-    }
-    onStartConversation(1);
-  };
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto pb-12">
@@ -74,7 +50,7 @@ export const IntroView: React.FC<Props> = ({
           <div className="pt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={handleBegin}
+              onClick={() => onStartConversation(1)}
               className="px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm rounded-xl transition-all shadow-md flex items-center space-x-2"
             >
               <span>Begin Conversation 1</span>
@@ -89,36 +65,6 @@ export const IntroView: React.FC<Props> = ({
               <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>24 Things to Know Drills</span>
             </button>
-          </div>
-
-          {/* Optional sign-in so Father John can know who has begun (opt-in only) */}
-          <div className="mt-5 space-y-3 max-w-md">
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-              Optional — tell Father John you've started
-            </label>
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name (optional)"
-                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-200 placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"
-              />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email (optional)"
-                className="flex-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-200 placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              If you'd like Father John to know you're taking the course, enter your
-              name and email and he'll be notified when you begin. This is optional —
-              if you'd rather not, leave it blank and everything stays private on your
-              device.
-            </p>
-            {notice && <p className="text-xs text-emerald-400 font-medium">{notice}</p>}
           </div>
         </div>
       </div>
