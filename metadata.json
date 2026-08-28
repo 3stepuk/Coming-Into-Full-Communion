@@ -1,0 +1,6 @@
+{
+  "name": "Coming Into Full Communion",
+  "description": "An interactive Catholic preparation teaching app for baptised Christians with structured conversations, memory gap drills, Q&A mastery, and local progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
