@@ -47,7 +47,6 @@ export const ConversationView: React.FC<Props> = ({
   const [taskNotesInput, setTaskNotesInput] = useState(
     state.conversations[conversation.number]?.weeklyTaskNotes || ''
   );
-  const [savedToast, setSavedToast] = useState(false);
   const [prayerFocusMode, setPrayerFocusMode] = useState(false);
 
   const currentProgress = state.conversations[conversation.number] || {
@@ -63,18 +62,6 @@ export const ConversationView: React.FC<Props> = ({
   const isRememberMastered = (currentProgress.memoryGapsMastered || []).includes(
     conversation.rememberGaps?.id || ''
   );
-
-  const handleSaveReflection = () => {
-    saveReflection(conversation.number, reflectionInput);
-    setSavedToast(true);
-    setTimeout(() => setSavedToast(false), 2500);
-  };
-
-  const handleSaveTaskNotes = () => {
-    saveWeeklyTaskNotes(conversation.number, taskNotesInput);
-    setSavedToast(true);
-    setTimeout(() => setSavedToast(false), 2500);
-  };
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto pb-12">
@@ -226,22 +213,17 @@ export const ConversationView: React.FC<Props> = ({
           <textarea
             rows={4}
             value={reflectionInput}
-            onChange={(e) => setReflectionInput(e.target.value)}
+            onChange={(e) => {
+              setReflectionInput(e.target.value);
+              saveReflection(conversation.number, e.target.value);
+            }}
             placeholder="Write down your honest thoughts, doubts, or points you want to discuss..."
             className="w-full bg-[#101010] border border-white/10 rounded-xl p-3.5 text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
           />
           <div className="flex items-center justify-between pt-1">
-            <span className="text-xs text-slate-500">
-              Saved privately in your local browser storage.
+            <span className="text-xs text-emerald-400">
+              ✓ Auto-saved to this device as you type.
             </span>
-            <button
-              type="button"
-              onClick={handleSaveReflection}
-              className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs rounded-lg transition-colors flex items-center space-x-1.5 shadow-xs"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Save Reflection</span>
-            </button>
           </div>
         </div>
       </section>
@@ -339,28 +321,19 @@ export const ConversationView: React.FC<Props> = ({
             <input
               type="text"
               value={taskNotesInput}
-              onChange={(e) => setTaskNotesInput(e.target.value)}
+              onChange={(e) => {
+                setTaskNotesInput(e.target.value);
+                saveWeeklyTaskNotes(conversation.number, e.target.value);
+              }}
               placeholder="e.g. My 3 graces and reasons..."
               className="flex-1 bg-[#101010] border border-white/10 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
-            <button
-              type="button"
-              onClick={handleSaveTaskNotes}
-              className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs rounded-lg transition-colors"
-            >
-              Save Note
-            </button>
+            <span className="text-[10px] text-emerald-400 whitespace-nowrap">
+              ✓ Auto-saved
+            </span>
           </div>
         </div>
       </section>
-
-      {/* Floating Save Toast */}
-      {savedToast && (
-        <div className="fixed bottom-6 right-6 bg-[#181818] border border-emerald-500/30 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center space-x-2 z-50 animate-bounce">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-          <span>Progress saved to local storage</span>
-        </div>
-      )}
 
       {/* BOTTOM NAVIGATION */}
       <div className="flex items-center justify-between pt-6 border-t border-white/5">
